@@ -53,7 +53,17 @@ Single-player-only games averaged 15.4 percentage points higher than multiplayer
 **Recommendation:** Start by exploring indie games, consider single-player and paid games, and check individual reviews, preferred game modes, and current prices before choosing. These separate averages do not establish causation or the rating of games combining all three characteristics. Gemini labels can vary or be inaccurate.
 
 ## AI Use Disclosure
-No use of AI was involved in this project
+I used AI tools: Yes
+
+Tools: ChatGPT
+
+What I asked: to draft the notebook's code and text cells from my question, sub-questions, and plan.
+
+What I added, changed, or fixed in the AI's output: chose the user, the decision, and the sub-questions; set the cutoffs (100,000 reviews, 90% positive); checked every result against the data.
+
+What I designed and wrote entirely myself: the project idea and the recommendation.
+
+I understand every line of code I am submitting: Yes
 
 ## Author
 
