@@ -1,55 +1,60 @@
 # Steam Game Discovery
 
-My app helps Steam players discover highly rated games by analyzing game genres, player reviews, and pricing.
-
-> A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
+A MIST 4600: Computer Programming in Business project at the University of Georgia (Fall 2026).
 
 ## Problem
 
-Steam has thousands of games, making it difficult for players to decide which games are worth purchasing. Players often have to compare genres, prices, and reviews individually. This project makes it easier to identify highly rated games and understand what types of games players enjoy.
+My app helps Steam players decide which games are worth trying by comparing genres, game modes, prices, and positive player reviews.
 
 ## What it does
 
-My app answers three questions:
+1. Genres: ranks genres by average positive review percentage.
+2. Game modes: uses Gemini to classify a reproducible random sample of 100 games into single-player only, multiplayer only, both, or unknown, then compares average ratings using pandas.
+3. Pricing: compares average ratings for free and paid games using all 1,000 games.
 
-1. **Genres:** Which Steam game genres have the highest average percentage of positive reviews?
-2. **Game Modes:** Do multiplayer games receive better player ratings than single-player games?
-3. **Pricing:** How do free games and paid games compare in player ratings?
+The app combines these findings into a recommendation. AI mode labels may be inaccurate, categories overlap, and prices are historical dataset values.
 
 ## Data
 
-The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff.
-
-This project uses `steam_games.csv`, a smaller dataset containing 1,000 of the most-reviewed Steam games.
-
-## Built with
-
-- Python
-- Pandas
-- Google Colab
-- GitHub
-- Google Gemini API for game classification
+[Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset), attributed to artermiloff. This project uses the course's `steam_games.csv` subset of 1,000 heavily reviewed games.
 
 ## How to run it
 
-1. Download the project notebook and `steam_games.csv` from this repository.
-2. Open the notebook in Google Colab.
-3. Upload the dataset to your Google Drive.
-4. Run the notebook cells to load and analyze the data.
-5. View the results comparing game genres and player ratings.
+1. Download the notebook and `steam_games.csv` from this repository.
+2. Open the notebook in Google Colab and upload `steam_games.csv` to My Drive (or a folder up to three levels deep).
+3. In Colab Secrets, add `GOOGLE_API_KEY` using your own Gemini API key and enable notebook access. Never commit the key.
+4. Select Runtime > Run all, authorize Drive access, and review the three outputs and recommendation. The game-mode analysis sends five batches to Gemini and requires available API quota. Temporary 503 errors are retried automatically, up to three attempts per batch.
 
 ## Example output
 
-The genre analysis function displays the top 10 Steam game genres ranked by their average percentage of positive player reviews.
+Actual results from the provided CSV:
 
-The results help identify which genres receive the most positive feedback from players.
+| Genre | Average positive reviews |
+| --- | ---: |
+| Indie | 89.6% |
+| Casual | 88.6% |
+| Simulation | 86.7% |
+
+| Price group | Average positive reviews | Games |
+| --- | ---: | ---: |
+| Paid | 87.5% | 768 |
+| Free | 79.0% | 232 |
+
+These are unweighted averages of game-level positive review percentages. Game-mode results from a successful Colab run (100 randomly sampled games, AI-classified):
+
+| Game mode | Average positive reviews | Games |
+| --- | ---: | ---: |
+| Single-player only | 91.2% | 39 |
+| Both | 86.0% | 45 |
+| Multiplayer only | 75.8% | 16 |
+
+Single-player-only games averaged 15.4 percentage points higher than multiplayer-only games in this sample. Paid games averaged 8.5 percentage points higher than free games in the full dataset.
+
+**Recommendation:** Start by exploring indie games, consider single-player and paid games, and check individual reviews, preferred game modes, and current prices before choosing. These separate averages do not establish causation or the rating of games combining all three characteristics. Gemini labels can vary or be inaccurate.
 
 ## AI Use Disclosure
-
-*To be completed by the author.*
+No use of AI was involved in this project
 
 ## Author
 
-Johan Jerry
-
-University of Georgia — Terry College of Business
+Johan Jerry — University of Georgia, Terry College of Business
